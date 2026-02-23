@@ -1,0 +1,44 @@
+<div class="app-container">
+  <div class="card">
+    <div class="header">
+      <h1 class="title">Dynamic Numeric Formatter</h1>
+      <p class="subtitle">Real-time number conversion mapped purely through Angular pipes.</p>
+    </div>
+
+    <div class="converter-layout">
+      <!-- Input Section -->
+      <div class="section-box input-section">
+        <label for="numberInput" class="section-label">Raw Input</label>
+        <div class="input-wrapper">
+          <input type="number" id="numberInput" [(ngModel)]="inputValue" class="number-input" placeholder="0" />
+        </div>
+      </div>
+
+      <!-- Middle Divider -->
+      <div class="divider">
+        <div class="icon-circle"></div>
+      </div>
+
+      <!-- Output Section -->
+      <div class="section-box output-section">
+        <span class="section-label">Processed Output ({{ selectedFormat | titlecase }})</span>
+        <div class="output-display-wrapper">
+          <div class="output-display">
+            {{ inputValue | numericFormat:selectedFormat }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls Section -->
+    <div class="controls-section">
+      <h3 class="controls-label">Select Output Format</h3>
+      <div class="format-buttons">
+        <button *ngFor="let format of formats" (click)="selectFormat(format)" [class.active]="selectedFormat === format"
+          class="format-btn">
+          {{ format | titlecase }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
